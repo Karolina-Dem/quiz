@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Informatyka</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #667eea, #764ba2);
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #5746b5;
+}
+
+.question {
+    background: #f1f1ff;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+input[type="text"], select {
+    padding: 10px;
+    width: 95%;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#check {
+    background: #5746b5;
+    color: white;
+}
+
+#restart {
+    background: #159b70;
+    color: white;
+}
+
+.correct {
+    border: 2px solid green;
+}
+
+.wrong {
+    border: 2px solid red;
+}
+
+#result {
+    display: none;
+    background: #e8f8ed;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.explanation {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💻 Quiz - Informatyka</h1>
+<p style="text-align:center">Sprawdź swoją wiedzę! Odpowiedz na 12 pytań.</p>
+
+<form id="quiz">
+
+<div class="question" id="box1">
+<h3>1. Co oznacza skrót CPU?</h3>
+<label><input type="radio" name="q1" value="a"> Central Processing Unit</label>
+<label><input type="radio" name="q1" value="b"> Computer Personal Unit</label>
+<label><input type="radio" name="q1" value="c"> Central Program Utility</label>
+</div>
+
+<div class="question" id="box2">
+<h3>2. Który język służy do tworzenia struktury stron internetowych?</h3>
+<label><input type="radio" name="q2" value="a"> HTML</label>
+<label><input type="radio" name="q2" value="b"> Excel</label>
+<label><input type="radio" name="q2" value="c"> Windows</label>
+</div>
+
+<div class="question" id="box3">
+<h3>3. Co oznacza skrót RAM?</h3>
+<input type="text" name="q3" placeholder="Wpisz odpowiedź">
+</div>
+
+<div class="question" id="box4">
+<h3>4. Które urządzenia są urządzeniami wejścia? (Wybierz kilka)</h3>
+<label><input type="checkbox" name="q4" value="a"> Klawiatura</label>
+<label><input type="checkbox" name="q4" value="b"> Monitor</label>
+<label><input type="checkbox" name="q4" value="c"> Mysz</label>
+<label><input type="checkbox" name="q4" value="d"> Drukarka</label>
+</div>
+
+<div class="question" id="box5">
+<h3>5. Ile bitów ma jeden bajt?</h3>
+<select name="q5">
+<option value="">Wybierz</option>
+<option value="4">4</option>
+<option value="8">8</option>
+<option value="16">16</option>
+<option value="32">32</option>
+</select>
+</div>
+
+<div class="question" id="box6">
+<h3>6. Czy HTML jest językiem znaczników?</h3>
+<label><input type="radio" name="q6" value="tak"> Tak</label>
+<label><input type="radio" name="q6" value="nie"> Nie</label>
+</div>
+
+<div class="question" id="box7">
+<h3>7. Który z podanych systemów jest systemem operacyjnym?</h3>
+<label><input type="radio" name="q7" value="a"> Linux</label>
+<label><input type="radio" name="q7" value="b"> Google Chrome</label>
+<label><input type="radio" name="q7" value="c"> HTML</label>
+</div>
+
+<div class="question" id="box8">
+<h3>8. Co służy do przechowywania plików?</h3>
+<label><input type="radio" name="q8" value="a"> Dysk twardy</label>
+<label><input type="radio" name="q8" value="b"> Monitor</label>
+<label><input type="radio" name="q8" value="c"> Mikrofon</label>
+</div>
+
+<div class="question" id="box9">
+<h3>9. Jak nazywa się szkodliwy program komputerowy?</h3>
+<input type="text" name="q9" placeholder="Wpisz odpowiedź">
+</div>
+
+<div class="question" id="box10">
+<h3>10. Które rozszerzenie oznacza plik graficzny?</h3>
+<select name="q10">
+<option value="">Wybierz</option>
+<option value="jpg">.jpg</option>
+<option value="mp3">.mp3</option>
+<option value="txt">.txt</option>
+</select>
+</div>
+
+<div class="question" id="box11">
+<h3>11. Które z poniższych są językami programowania? (Wybierz kilka)</h3>
+<label><input type="checkbox" name="q11" value="a"> Python</label>
+<label><input type="checkbox" name="q11" value="b"> Java</label>
+<label><input type="checkbox" name="q11" value="c"> CSS</label>
+<label><input type="checkbox" name="q11" value="d"> C++</label>
+</div>
+
+<div class="question" id="box12">
+<h3>12. Do czego służy przeglądarka internetowa?</h3>
+<label><input type="radio" name="q12" value="a"> Do przeglądania stron internetowych</label>
+<label><input type="radio" name="q12" value="b"> Do naprawiania komputera</label>
+<label><input type="radio" name="q12" value="c"> Do drukowania dokumentów</label>
+</div>
+
+<div style="text-align:center">
+<button type="button" id="check" onclick="checkQuiz()">SPRAWDŹ ODPOWIEDZI</button>
+<button type="button" id="restart" onclick="restartQuiz()">ZACZNIJ OD NOWA</button>
+</div>
+
+</form>
+
+<div id="result">
+<h2>Twój wynik:</h2>
+<h2 id="score"></h2>
+<p id="message"></p>
+<h3>Wyjaśnienia:</h3>
+<div id="explanations"></div>
+</div>
+
+</div>
+
+<script>
+const correctAnswers = {
+q1: "a",
+q2: "a",
+q3: "ram",
+q4: ["a", "c"],
+q5: "8",
+q6: "tak",
+q7: "a",
+q8: "a",
+q9: "wirus",
+q10: "jpg",
+q11: ["a", "b", "d"],
+q12: "a"
+};
+
+const explanations = [
+"CPU to jednostka centralna przetwarzania danych, czyli procesor.",
+"HTML służy do tworzenia struktury stron internetowych.",
+"RAM to pamięć o dostępie swobodnym.",
+"Klawiatura i mysz są urządzeniami wejścia.",
+"Jeden bajt składa się z ośmiu bitów.",
+"HTML jest językiem znaczników.",
+"Linux jest systemem operacyjnym.",
+"Dysk twardy służy do przechowywania danych.",
+"Wirus to rodzaj złośliwego oprogramowania.",
+"JPG jest formatem pliku graficznego.",
+"Python, Java i C++ to języki programowania. CSS jest językiem stylów.",
+"Przeglądarka służy do otwierania stron internetowych."
+];
+
+function checkQuiz() {
+    let points = 0;
+    let resultHTML = "";
+
+    for (let i = 1; i <= 12; i++) {
+        let name = "q" + i;
+        let correct = correctAnswers[name];
+        let user;
+
+        if (name === "q4" || name === "q11") {
+            user = Array.from(
+                document.querySelectorAll('input[name="' + name + '"]:checked')
+            ).map(x => x.value).sort();
+        } else if (name === "q3" || name === "q9") {
+            user = document.querySelector('[name="' + name + '"]').value.trim().toLowerCase();
+        } else {
+            let selected = document.querySelector('[name="' + name + '"]:checked');
+            let select = document.querySelector('select[name="' + name + '"]');
+            user = selected ? selected.value : (select ? select.value : "");
+        }
+
+        let good = false;
+
+        if (name === "q4" || name === "q11") {
+            good = JSON.stringify(user) === JSON.stringify(correct);
+        } else if (name === "q3") {
+            good = user === "ram" || user === "random access memory";
+        } else if (name === "q9") {
+            good = user === "wirus" || user === "wirus komputerowy" || user === "malware";
+        } else {
+            good = user === correct;
+        }
+
+        if (good) points++;
+
+        let box = document.getElementById("box" + i);
+        box.classList.remove("correct", "wrong");
+        box.classList.add(good ? "correct" : "wrong");
+
+        resultHTML +=
+            '<div class="explanation"><b>' +
+            i + '. ' + (good ? '✅ Dobrze!' : '❌ Źle!') +
+            '</b><br>' + explanations[i-1] + '</div>';
+    }
+
+    document.getElementById("score").textContent =
+        points + " / 12 punktów (" + Math.round(points / 12 * 100) + "%)";
+
+    let message = "";
+    if (points >= 11) message = "Rewelacyjnie! 🏆";
+    else if (points >= 8) message = "Bardzo dobrze! 👏";
+    else if (points >= 5) message = "Całkiem nieźle! 🙂";
+    else message = "Poćwicz jeszcze trochę! 📚";
+
+    document.getElementById("message").textContent = message;
+    document.getElementById("explanations").innerHTML = resultHTML;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("check").disabled = true;
+    document.getElementById("result").scrollIntoView({behavior: "smooth"});
+}
+
+function restartQuiz() {
+    document.getElementById("quiz").reset();
+
+    for (let i = 1; i <= 12; i++) {
+        document.getElementById("box" + i).classList.remove("correct", "wrong");
+    }
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("check").disabled = false;
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+</script>
+
+</body>
+</html>
